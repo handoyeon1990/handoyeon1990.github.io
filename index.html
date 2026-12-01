@@ -351,6 +351,105 @@
 }
 
 </style>
+
+<style id="mobile-toss-design">
+/* Desktop-only design based on the supplied Toss design reference. */
+@media screen and (max-width:1023px){
+ :root{--bg:#f2f4f6;--card:#fff;--line:#e5e8eb;--text:#191f28;--muted:#6b7684;--accent:#3182f6;--accent2:#e8f3ff;--danger:#f04452;--ok:#2b9369;--warn:#c88300}
+ body{background:#f2f4f6;color:#191f28;font-family:"Pretendard Variable","Pretendard",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:15px;line-height:1.5;letter-spacing:-.005em}
+ body .side-menu{position:relative;inset:auto;width:100%;max-width:none;margin:0;padding:20px max(28px,calc((100vw - 1280px)/2));min-height:80px;display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:32px;background:#fff;border:0;border-bottom:1px solid #e5e8eb;box-shadow:none;z-index:10}
+ .side-brand{font-family:inherit;font-size:21px;font-weight:750;letter-spacing:-.035em;color:#191f28;padding:0;margin:0;white-space:nowrap}
+ .side-nav{display:flex;flex-direction:row;align-items:center;gap:8px;overflow:visible;padding:0}
+ .side-nav button{min-width:0;width:auto;min-height:44px;text-align:center;border:0;border-radius:12px;padding:11px 18px;background:transparent;color:#6b7684;font-size:15px;line-height:1.5;font-weight:600;letter-spacing:-.01em;white-space:nowrap}
+ .side-nav button.active{border:0;background:#e8f3ff;color:#3182f6;font-weight:700}
+ .side-nav button:hover{background:#f2f4f6;color:#333d4b}.side-nav button.active:hover{background:#dbeaff;color:#2272eb}
+ body>header{position:static;isolation:auto;overflow:visible;width:100%;max-width:1280px;min-height:0;margin:0 auto;padding:44px 28px 32px;background:transparent;color:#191f28;text-align:left;border:0}
+ body>header::before,body>header::after{content:none;display:none}
+ header .wrap{max-width:none;margin:0;position:static}
+ h1{max-width:none;margin:0 0 12px;padding:0;color:#191f28;font-family:inherit;font-size:36px;line-height:1.3;letter-spacing:-.035em;font-weight:750}
+ .sub{max-width:none;margin:0;padding:0;position:static;font-size:15px;color:#6b7684;line-height:1.5;letter-spacing:-.005em;opacity:1}.sub::before,.sub::after{content:none;display:none}
+ body>main,body>.standalone-page{width:100%;max-width:1280px;margin:0 auto;padding:0 28px 64px}
+ .grid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:24px;align-items:start}
+ .card{min-width:0;padding:32px;background:#fff;border:0;border-radius:24px;box-shadow:none}
+ .card h2{margin:0 0 28px;font-family:inherit;color:#191f28;font-size:23px;line-height:1.35;font-weight:700;letter-spacing:-.025em}
+ .card h3{margin:28px 0 16px;font-family:inherit;font-size:18px;color:#333d4b;font-weight:650;line-height:1.45;letter-spacing:-.015em}
+ .fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 18px}.field{min-width:0;gap:8px}.wide{grid-column:1/-1}
+ label{color:#4e5968;font-size:14px;line-height:1.5;font-weight:600;letter-spacing:-.005em}
+ input,select,textarea{min-width:0;max-width:100%;min-height:48px;padding:12px 14px;border:1px solid #e5e8eb;border-radius:12px;background:#f2f4f6;color:#191f28;font-family:inherit;font-size:15px;font-weight:400;line-height:1.5;letter-spacing:-.005em;box-shadow:none;transition:background 120ms,border-color 120ms}
+ input[readonly]{background:#f9fafb;border-color:#f2f4f6;color:#8b95a1}
+ input::placeholder,textarea::placeholder{color:#8b95a1}
+ input:focus-visible,select:focus-visible,textarea:focus-visible{background:#fff;border-color:#3182f6;outline:1px solid #3182f6;outline-offset:0}
+ input:disabled,select:disabled,textarea:disabled,button:disabled{opacity:.3;cursor:default}
+ textarea{min-height:112px;resize:vertical}
+ .small{color:#8b95a1;font-size:13px;font-weight:400;line-height:1.55;letter-spacing:-.005em}
+ .fields .small[style]{padding:14px 16px!important;border:0!important;border-radius:12px!important;background:#f9fafb!important;color:#6b7684}
+ .actions{gap:10px;margin-top:24px;align-items:center}
+ button{min-height:44px;padding:11px 16px;border:0;border-radius:12px;font-family:inherit;font-size:15px;font-weight:600;line-height:1.5;letter-spacing:-.005em;box-shadow:none;transition:background 120ms,color 120ms;cursor:pointer}
+ .primary{background:#3182f6;color:#fff;border:0}.primary:hover{background:#2272eb;border:0}.primary:active{background:#1967d2}
+ .secondary{background:#f2f4f6;color:#333d4b;border:0}.secondary:hover{background:#e5e8eb;border:0}
+ .ghost{background:transparent;border:0;color:#3182f6}.ghost:hover{background:#e8f3ff;border:0}
+ .danger{background:#fff0f1;color:#f04452;border:0}.danger:hover{background:#ffe2e5;border:0}
+ #deleteAllBtn{background:#f04452;color:#fff}#deleteAllBtn:hover{background:#df3545}
+ #saveBtn,#mSaveBtn{min-height:48px;padding:12px 24px;border-radius:14px;font-size:17px;font-weight:700}
+ button:focus-visible{outline:2px solid #3182f6;outline-offset:3px}
+ .specs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px}
+ .spec{padding:16px 0;border:0;border-bottom:1px solid #e5e8eb;border-radius:0;background:transparent}
+ .spec .k{font-size:13px;line-height:1.5;color:#8b95a1;letter-spacing:0}.spec .v{margin-top:6px;font-size:15px;line-height:1.5;font-weight:600;color:#333d4b;font-variant-numeric:tabular-nums}
+ .refbox{padding:16px 18px;border:0;border-radius:16px;background:#e8f3ff;color:#356ba7;font-size:15px;line-height:1.65}
+ table{font-size:14px}th,td{padding:14px 12px;border-bottom:1px solid #e5e8eb;font-size:14px;line-height:1.55;letter-spacing:-.005em}th{background:#f9fafb;color:#6b7684;font-size:13px;font-weight:600}td{color:#333d4b}
+ .badge{padding:4px 8px;border-radius:6px;background:#f2f4f6;color:#6b7684;font-size:12px;line-height:1.3;font-weight:600}.good{background:#e7f6ef;color:#2b9369}.bad{background:#fff0f1;color:#f04452}
+ .topline{gap:14px}.history{margin-top:24px}.empty,.query-empty{padding:32px 16px;color:#8b95a1}
+ .route-flow{margin-top:16px}.route-image-wrap,.route-image-card{border:1px solid #e5e8eb;border-radius:16px;background:#fff;padding:8px;overflow:hidden}.route-image{border-radius:10px;background:#f9fafb}.route-image-grid{gap:12px}.route-image-label{padding:8px 6px 12px;margin:0;color:#4e5968;font-size:13px;font-weight:600}.route-source-note{padding:10px 4px 2px;color:#8b95a1;font-size:12px;line-height:1.5}
+ .maintenance-form{max-width:900px;margin:0 auto}.maintenance-form .fields{margin-top:0}
+ .query-controls{display:flex;gap:16px 12px;align-items:end;flex-wrap:wrap;margin-top:24px}.query-controls .field{flex:1 1 175px;min-width:155px}.query-controls [hidden]{display:none!important}
+ .query-result{margin-top:24px}.query-result .topline{display:flex;flex-wrap:wrap;justify-content:flex-start;margin-bottom:20px}.query-result .topline h3{margin:0 auto 0 0;font-size:22px;line-height:1.4;color:#191f28;font-weight:700}.query-table-wrap{max-width:100%;overflow:auto;border-radius:14px}.query-table{min-width:880px}.query-table th,.query-table td{vertical-align:middle}
+ .record-actions{gap:4px}.record-actions button{min-height:34px;padding:7px 9px;border-radius:10px;font-size:13px;font-weight:600;white-space:nowrap}
+ .photo-field{padding:20px;border:1px solid #e5e8eb;border-radius:16px;background:#fff;margin-top:24px}.photo-field>label{font-size:15px;color:#333d4b}.photo-grid{gap:12px}.photo-tile{padding:14px;border:1px solid #e5e8eb;border-radius:12px;background:#f9fafb}.photo-tile span{font-size:13px;color:#4e5968}.photo-tile button{font-size:13px;min-height:36px;padding:8px}
+ #recordPhotoDialog{width:min(920px,90vw);max-height:85vh;padding:28px;border:0;border-radius:24px;box-shadow:0 12px 32px rgba(8,20,47,.1),0 2px 6px rgba(8,20,47,.06);color:#191f28}#recordPhotoDialog::backdrop{background:rgba(0,0,0,.56)}#recordPhotoDialog h3{font-size:22px;font-weight:700;letter-spacing:-.02em;margin:0}
+ .sheet-frame{border-radius:16px;border-color:#e5e8eb}
+ @media(max-width:1150px){.card{padding:24px}.grid{gap:20px}.side-nav button{padding:10px 13px}.card h2{font-size:21px}.query-controls .field{flex-basis:150px}}
+ @media(prefers-reduced-motion:reduce){button,input,select,textarea{transition:none}}
+}
+
+/* Phone/tablet layout paired with the current desktop design. */
+@media screen and (max-width:1023px){
+ body .side-menu{position:relative;inset:auto;width:100%;max-width:none;margin:0;padding:20px 16px 14px;min-height:0;display:block;background:#fff;border:0;border-bottom:1px solid #e5e8eb;box-shadow:none}
+ .side-brand{font-size:19px;letter-spacing:-.035em;margin:0 0 16px;padding:0;color:#191f28}
+ .side-nav{display:grid;grid-template-columns:1fr 1fr 1.7fr;gap:4px;overflow:visible;align-items:stretch;padding:0;width:100%}
+ .side-nav button{width:100%;min-width:0;min-height:44px;padding:10px 5px;font-size:13px;line-height:1.4;white-space:normal;border:0;border-radius:12px;letter-spacing:-.025em}
+ body>header{padding:28px 20px 24px;min-height:0;margin:0;max-width:none;width:100%;text-align:left;background:transparent}
+ h1{font-size:27px;line-height:1.35;letter-spacing:-.04em;margin:0 0 10px;word-break:keep-all}
+ .sub{font-size:13px;line-height:1.6;letter-spacing:-.01em;padding:0;max-width:none}
+ body>main,body>.standalone-page{width:100%;max-width:768px;margin:0 auto;padding:0 12px 40px}
+ .grid{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;align-items:start}
+ .card{padding:24px 20px;border-radius:24px;min-width:0}
+ .card h2{font-size:20px;line-height:1.4;margin:0 0 24px;letter-spacing:-.025em}
+ .card h3{font-size:18px;margin:24px 0 16px}
+ .fields{grid-template-columns:minmax(0,1fr);gap:20px}.wide{grid-column:1/-1}
+ label{font-size:14px}
+ input,select,textarea{width:100%;max-width:100%;min-width:0;min-height:50px;font-size:16px;padding:12px 14px;border-radius:12px}
+ .small{font-size:13px;line-height:1.6}
+ .specs{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px}.spec{padding:14px 0}.spec .v{font-size:15px;overflow-wrap:anywhere}.spec .k{font-size:12px}
+ .actions{gap:10px;margin-top:20px;align-items:stretch}.actions>button{flex:1 1 auto;min-height:48px;font-size:15px}.actions>.small{flex-basis:100%}
+ button{min-height:44px;font-size:15px;white-space:normal}
+ #saveBtn,#mSaveBtn{min-height:50px;padding:12px 22px;font-size:16px}
+ .refbox{font-size:14px;padding:16px;border-radius:14px;line-height:1.6}
+ .route-image-grid{grid-template-columns:minmax(0,1fr);gap:14px}.route-image-label{font-size:13px}.route-source-note{font-size:12px;line-height:1.6}
+ .history{margin-top:16px}.topline{flex-wrap:wrap}.topline .small{font-size:12px}
+ th,td{font-size:13px;padding:12px 8px;line-height:1.6;overflow-wrap:anywhere}th{font-size:12px}
+ .query-controls{display:flex;flex-wrap:wrap;gap:14px 12px;align-items:end;margin-top:24px}
+ .query-controls .field{flex:1 1 calc(50% - 6px);min-width:0;width:auto}.query-controls .field:has(#queryEquipment){flex-basis:100%}
+ .query-controls>button{flex:1 1 calc(50% - 6px);min-width:0;min-height:48px;padding:12px 9px;font-size:14px}
+ .query-result{margin-top:16px}.query-result .topline{gap:10px;margin-bottom:18px}.query-result .topline h3{flex-basis:100%;font-size:20px;line-height:1.4;margin:0 0 6px}.query-result .topline>button{flex:1 1 calc(50% - 5px);font-size:13px;min-height:44px;padding:10px}
+ .query-table{min-width:800px}.query-table-wrap{width:100%;max-width:100%;overflow:auto;border-radius:12px;-webkit-overflow-scrolling:touch}
+ .record-actions{gap:4px}.record-actions button{font-size:13px;min-height:36px;padding:7px 9px}
+ .maintenance-form{max-width:none;width:100%;margin:0}
+ .photo-field{padding:16px;border-radius:16px;margin-top:20px}.photo-field .actions>button{width:100%}.photo-field>label{font-size:14px}.photo-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.photo-tile{padding:12px;border-radius:12px}.photo-tile span{font-size:12px}
+ #recordPhotoDialog{width:calc(100% - 24px);max-height:85vh;max-height:85dvh;padding:20px;border:0;border-radius:24px}#recordPhotoDialog .topline{gap:10px}#recordPhotoDialog h3{font-size:20px;flex-basis:100%}#recordPhotoDialog .topline>button{flex:1 1 auto;font-size:13px;min-height:44px}
+ @media(min-width:640px){.fields{grid-template-columns:repeat(2,minmax(0,1fr))}.card{padding:28px}.card h2{font-size:23px}body>header{max-width:768px;margin:auto;padding:32px 16px}.side-brand{max-width:736px;margin:0 auto 16px}.side-nav{max-width:736px;margin:auto}.side-nav button{font-size:15px}}
+}
+
+</style>
 </head>
 <body>
 <aside class="side-menu no-print">
