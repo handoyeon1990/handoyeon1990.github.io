@@ -450,6 +450,27 @@
 }
 
 </style>
+<style id="grouped-work-print-styles">
+.grouped-work-page{width:200mm;min-height:0;max-height:none;margin:0;display:flow-root;overflow:visible;color:#000;background:#fff;font-size:9pt;line-height:1.2}
+.grouped-work-title{text-align:center;font-size:16pt;line-height:1.2;font-weight:800;margin-bottom:3mm}
+.grouped-work-meta{display:flex;justify-content:space-between;gap:3mm;font-size:9pt;line-height:1.3;margin-bottom:1.6mm}
+.grouped-work-section{margin-top:2.5mm}.grouped-work-section h3{font-family:inherit;font-size:10.5pt;line-height:1.2;font-weight:800;color:#000;margin:0 0 1.5mm}
+.grouped-work-table{width:100%;table-layout:fixed;border-collapse:collapse;border:1px solid #000}
+.grouped-work-page .grouped-work-table th,.grouped-work-page .grouped-work-table td{border:1px solid #000;padding:1mm 1.2mm;font-size:8.6pt;line-height:1.2;color:#000;vertical-align:middle;overflow-wrap:anywhere;word-break:normal}
+.grouped-work-page .grouped-work-table th{background:#eee;font-weight:700;text-align:center}
+.grouped-work-page .grouped-check-table td{padding:.8mm 1mm;font-size:8.5pt}
+.grouped-work-page .grouped-center{text-align:center}
+.grouped-row-number{font-size:8pt}.grouped-route-note{font-size:8pt;margin-top:1mm;line-height:1.2}
+.grouped-route-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2mm}
+.grouped-route-card{margin:0;border:1px solid #000;padding:1mm;break-inside:avoid;page-break-inside:avoid;font-size:8pt;line-height:1.2}
+.grouped-route-card figcaption{font-weight:700;padding:.4mm 0 1mm}.grouped-route-card img{display:block;width:100%;height:40mm;object-fit:contain}.grouped-route-card>div{padding-top:1mm}
+@media print{
+ #printSheet .grouped-work-page{width:200mm;min-height:0;max-height:none;margin:0;overflow:visible;break-after:page;page-break-after:always}
+ #printSheet .grouped-work-page:last-child{break-after:auto;page-break-after:auto}
+ .grouped-work-table thead{display:table-header-group}
+}
+
+</style>
 </head>
 <body>
 <aside class="side-menu no-print">
@@ -692,7 +713,7 @@
   <section class="card query-result" id="workQuerySection" style="display:none">
     <div class="topline">
       <h3>작업조회 결과</h3>
-      <button class="primary no-print" id="printWorkPlansBtn" type="button">조회된 작업계획서 일괄 출력</button>
+      <button class="primary no-print" id="printWorkPlansBtn" type="button">장비별 묶음 출력</button>
       <button class="ghost no-print" id="printWorkLookupBtn" type="button">기록대장 출력 (20건/장)</button>
     </div>
     <div class="query-table-wrap">
@@ -1791,15 +1812,82 @@ function mapLookupWorkRecord(r){return {
       supervisor: r.supervisor || "한도연",
       checks: []
     };}
+let groupedWorkPrintData=null;
+function groupedText(value){return escapeHtml(value??'').replace(/\n/g,'<br>');}
+function groupedTextParts(value,max=240){const chars=Array.from(String(value||''));const parts=[];for(let i=0;i<chars.length;i+=max)parts.push(chars.slice(i,i+max).join(''));return parts.length?parts:[''];}
+function makeWorkPrintGroups(records){
+ const groups=new Map();
+ for(const record of records){
+  const equipment=EQUIPMENT[record.equipmentKey];if(!equipment)throw Error('장비 정보를 확인할 수 없습니다.');
+  const vehicle=record.vehicleNo||equipment.vehicleNo||'-';
+  const key=record.equipmentKey+'|'+vehicle;
+  if(!groups.has(key))groups.set(key,{equipment,vehicle,key,records:[],routes:[],routeLookup:new Map()});
+  const group=groups.get(key),routeNumbers=[];
+  for(const entry of getRouteImageEntries(record.equipmentKey,record.place||'')){
+   const signature=entry.src+'|'+equipmentRouteText(equipment,record.place||'');
+   if(!group.routeLookup.has(signature)){const number=group.routes.length+1;group.routeLookup.set(signature,number);group.routes.push({number,src:entry.src,label:entry.label,route:equipmentRouteText(equipment,record.place||'')});}
+   routeNumbers.push(group.routeLookup.get(signature));
+  }
+  group.records.push({...record,routeNumbers,routeText:equipmentRouteText(equipment,record.place||'')});
+ }
+ return [...groups.values()];
+}
+function renderGroupedWorkPlans(){
+ if(!groupedWorkPrintData)return;
+ const sheet=$('printSheet');sheet.innerHTML='';
+ const mm=document.createElement('div');mm.style.cssText='position:absolute;width:1mm;height:1mm;visibility:hidden';sheet.appendChild(mm);const pixelsPerMm=mm.getBoundingClientRect().height||96/25.4;mm.remove();
+ const measuring=window.matchMedia('print').matches;
+ const maxHeight=273*pixelsPerMm;
+ for(const group of groupedWorkPrintData){
+  const e=group.equipment,pages=[];
+  const dates=[...new Set(group.records.map(r=>r.date||''))].sort();
+  const supervisors=[...new Set(group.records.map(r=>r.supervisor||'한도연'))];
+  let page,content;
+  function nextPage(){
+   page=document.createElement('div');page.className='print-doc grouped-work-page';
+   page.innerHTML=`<div class="grouped-work-title">${escapeHtml(e.category)} 작업계획서 · 장비별 묶음</div><div class="grouped-work-meta"><strong>${escapeHtml(e.name)} / ${escapeHtml(group.vehicle)}</strong><span class="grouped-work-page-number"></span></div><div class="grouped-work-meta"><span>작업일: ${escapeHtml(dates.length>1?dates[0]+' ~ '+dates.at(-1):dates[0]||'-')} · 총 ${group.records.length}건</span><span>관리감독자: ${escapeHtml(supervisors.join(' / '))}</span></div><div class="grouped-work-content"></div>`;
+   content=page.querySelector('.grouped-work-content');sheet.appendChild(page);pages.push(page);return page;
+  }
+  function over(){return measuring&&page.getBoundingClientRect().height>maxHeight;}
+  function addUnit(html){const holder=document.createElement('div');holder.innerHTML=html;let unit=holder.firstElementChild;content.appendChild(unit);if(over()&&content.children.length>1){unit.remove();nextPage();content.appendChild(unit);}}
+  function addTable(title,head,rows,className=''){
+   let section=null,body=null;
+   function start(continued){section=document.createElement('section');section.className='grouped-work-section';section.innerHTML=`<h3>${escapeHtml(title)}${continued?' (계속)':''}</h3><table class="grouped-work-table ${className}"><thead>${head}</thead><tbody></tbody></table>`;content.appendChild(section);body=section.querySelector('tbody');}
+   start(false);
+   for(const html of rows){const row=document.createElement('tr');row.innerHTML=html;body.appendChild(row);
+    if(over()){
+     row.remove();if(!body.children.length)section.remove();
+     nextPage();start(true);body.appendChild(row);
+    }
+   }
+  }
+  nextPage();
+  const specs=[['장비명 / 차량번호',e.name+' / '+group.vehicle],['제조사',e.specs['제조사']||'-'],...Object.entries(e.specs).filter(([k])=>k!=='제조사')];
+  let specRows='';for(let i=0;i<specs.length;i+=2){const a=specs[i],b=specs[i+1]||['',''];specRows+=`<tr><th>${escapeHtml(a[0])}</th><td>${escapeHtml(a[1])}</td><th>${escapeHtml(b[0])}</th><td>${escapeHtml(b[1])}</td></tr>`;}
+  addUnit(`<section class="grouped-work-section grouped-common-specs"><h3>1. 기계·장비 제원</h3><table class="grouped-work-table grouped-spec-table"><colgroup><col style="width:18%"><col style="width:32%"><col style="width:18%"><col style="width:32%"></colgroup><tbody>${specRows}</tbody></table></section>`);
+  const checkRows=e.checklist.flatMap((item,i)=>groupedTextParts(item).map((text,j)=>`<td class="grouped-center">${escapeHtml((e.checkNumbers&&e.checkNumbers[i])||String(i+1))}${j?' (계속)':''}</td><td>${groupedText(text)}</td><td class="grouped-center">✓</td>`));
+  addTable('2. 운전자 공통 작업 체크리스트','<tr><th style="width:7%">번호</th><th>점검 항목</th><th style="width:8%">적정</th></tr>',checkRows,'grouped-check-table');
+  const rows=group.records.flatMap((r,i)=>{
+   const details=groupedTextParts(r.content),remarks=groupedTextParts(r.remarks),routeText=groupedTextParts(r.routeText);
+   return Array.from({length:Math.max(details.length,remarks.length,routeText.length)},(_,j)=>{
+    const route=r.routeNumbers.length?'동선 '+r.routeNumbers.join(', '):'-';
+    const worker=[r.worker||'-',r.writer&&r.writer!==r.worker?'작성: '+r.writer:'',supervisors.length>1?'감독: '+(r.supervisor||'한도연'):''].filter(Boolean).map(groupedText).join('<br>');
+    return `<td>${escapeHtml(r.date||'-')}<br><span class="grouped-row-number">작업 ${i+1}${j?' (계속)':''}</span></td><td>${escapeHtml(workTimePrintText(r)||'-')}</td><td>${groupedText(r.place||'-')}</td><td>${groupedText(details[j]||'')}${routeText[j]?'<div class="grouped-route-note">운행: '+groupedText(routeText[j])+'</div>':''}</td><td>${worker}</td><td>${groupedText(remarks[j]||'-')}</td><td class="grouped-center">${escapeHtml(route)}</td>`;
+   });
+  });
+  addTable('3. 작업별 내용','<tr><th style="width:13%">작업일</th><th style="width:12%">작업시간</th><th style="width:12%">작업장소</th><th style="width:26%">작업내용 / 운행경로</th><th style="width:12%">운전자·작업자</th><th style="width:18%">특이사항</th><th style="width:7%">동선</th></tr>',rows,'grouped-jobs-table');
+  for(let i=0;i<group.routes.length;i+=2){const cards=group.routes.slice(i,i+2).map(r=>`<figure class="grouped-route-card"><figcaption>동선 ${r.number}. ${escapeHtml(r.label||'작업 동선')}</figcaption><img src="${r.src}" alt="${escapeHtml(r.label||'작업 동선')}"><div>${escapeHtml(r.route)}</div></figure>`).join('');addUnit(`<section class="grouped-work-section"><h3>4. 운행경로 및 작업 동선${i?' (계속)':''}</h3><div class="grouped-route-grid">${cards}</div></section>`);}
+  pages.forEach((p,i)=>p.querySelector('.grouped-work-page-number').textContent=(i+1)+' / '+pages.length+'장');
+ }
+}
+window.addEventListener('beforeprint',()=>{if($('printSheet').querySelector('.grouped-work-page'))renderGroupedWorkPlans();});
 async function printWorkPlans(){
-  if(!lastWorkLookup.length){alert("출력할 조회 결과가 없습니다.");return;}
-  try{
-    const pages=lastWorkLookup.map(r=>{buildPrintSheet(r);return $("printSheet").innerHTML;});
-    $("printSheet").innerHTML=pages.join("");
-    const images=[...$("printSheet").querySelectorAll("img")];
-    await Promise.all([document.fonts.ready,...images.map(img=>img.decode().catch(()=>{}))]);
-    window.print();
-  }catch(err){console.error(err);alert("작업계획서를 준비하지 못했습니다. 다시 조회 후 출력해주세요.");}
+ if(!lastWorkLookup.length){alert('출력할 조회 결과가 없습니다.');return;}
+ try{
+  groupedWorkPrintData=makeWorkPrintGroups(lastWorkLookup);renderGroupedWorkPlans();
+  await Promise.all([document.fonts.ready,...[...$('printSheet').querySelectorAll('img')].map(i=>i.decode().catch(()=>{}))]);
+  window.print();
+ }catch(err){console.error(err);alert('장비별 작업계획서를 준비하지 못했습니다. 다시 조회해주세요.');}
 }
 
 
