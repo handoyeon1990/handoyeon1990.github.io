@@ -2022,7 +2022,7 @@ function renderGroupedWorkPlans(){
   let page,content;
   function nextPage(){
    page=document.createElement('div');page.className='print-doc grouped-work-page';
-   page.innerHTML=`<div class="grouped-work-title">${escapeHtml(e.category)} 작업계획서 · 장비별 묶음</div><div class="grouped-work-meta"><strong>${escapeHtml(e.name)} / ${escapeHtml(group.vehicle)}</strong><span class="grouped-work-page-number"></span></div><div class="grouped-work-meta"><span>작업일: ${escapeHtml(dates.length>1?dates[0]+' ~ '+dates.at(-1):dates[0]||'-')} · 총 ${group.records.length}건</span><span>관리감독자: ${escapeHtml(supervisors.join(' / '))}</span></div><div class="grouped-work-content"></div>`;
+   page.innerHTML=`<div class="grouped-work-title">${escapeHtml(e.category)} 작업계획서</div><div class="grouped-work-meta"><strong>${escapeHtml(e.name)} / ${escapeHtml(group.vehicle)}</strong><span class="grouped-work-page-number"></span></div><div class="grouped-work-meta"><span>작업일: ${escapeHtml(dates.length>1?dates[0]+' ~ '+dates.at(-1):dates[0]||'-')} · 총 ${group.records.length}건</span><span>관리감독자: ${escapeHtml(supervisors.join(' / '))}</span></div><div class="grouped-work-content"></div>`;
    content=page.querySelector('.grouped-work-content');sheet.appendChild(page);pages.push(page);return page;
   }
   function over(){return measuring&&page.getBoundingClientRect().height>maxHeight;}
