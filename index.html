@@ -460,10 +460,9 @@
 .grouped-work-page .grouped-work-table th{background:#eee;font-weight:700;text-align:center}
 .grouped-work-page .grouped-check-table td{padding:.8mm 1mm;font-size:8.5pt}
 .grouped-work-page .grouped-center{text-align:center}
-.grouped-row-number{font-size:8pt}.grouped-route-note{font-size:8pt;margin-top:1mm;line-height:1.2}
 .grouped-route-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2mm}
-.grouped-route-card{margin:0;border:1px solid #000;padding:1mm;break-inside:avoid;page-break-inside:avoid;font-size:8pt;line-height:1.2}
-.grouped-route-card figcaption{font-weight:700;padding:.4mm 0 1mm}.grouped-route-card img{display:block;width:100%;height:40mm;object-fit:contain}.grouped-route-card>div{padding-top:1mm}
+.grouped-route-card{margin:0;border:0;padding:0;break-inside:avoid;page-break-inside:avoid;font-size:8pt;line-height:1.2}
+.grouped-route-section{break-inside:avoid;page-break-inside:avoid}.grouped-route-card figcaption{font-weight:700;padding:1mm 0 0;text-align:center}.grouped-route-card img{display:block;width:100%;height:auto;max-height:none;object-fit:contain}
 @media print{
  #printSheet .grouped-work-page{width:200mm;min-height:0;max-height:none;margin:0;overflow:visible;break-after:page;page-break-after:always}
  #printSheet .grouped-work-page:last-child{break-after:auto;page-break-after:auto}
@@ -1867,16 +1866,15 @@ function renderGroupedWorkPlans(){
   addUnit(`<section class="grouped-work-section grouped-common-specs"><h3>1. 기계·장비 제원</h3><table class="grouped-work-table grouped-spec-table"><colgroup><col style="width:18%"><col style="width:32%"><col style="width:18%"><col style="width:32%"></colgroup><tbody>${specRows}</tbody></table></section>`);
   const checkRows=e.checklist.flatMap((item,i)=>groupedTextParts(item).map((text,j)=>`<td class="grouped-center">${escapeHtml((e.checkNumbers&&e.checkNumbers[i])||String(i+1))}${j?' (계속)':''}</td><td>${groupedText(text)}</td><td class="grouped-center">✓</td>`));
   addTable('2. 운전자 공통 작업 체크리스트','<tr><th style="width:7%">번호</th><th>점검 항목</th><th style="width:8%">적정</th></tr>',checkRows,'grouped-check-table');
-  const rows=group.records.flatMap((r,i)=>{
-   const details=groupedTextParts(r.content),remarks=groupedTextParts(r.remarks),routeText=groupedTextParts(r.routeText);
-   return Array.from({length:Math.max(details.length,remarks.length,routeText.length)},(_,j)=>{
-    const route=r.routeNumbers.length?'동선 '+r.routeNumbers.join(', '):'-';
+  const rows=group.records.flatMap(r=>{
+   const details=groupedTextParts(r.content),remarks=groupedTextParts(r.remarks);
+   return Array.from({length:Math.max(details.length,remarks.length)},(_,j)=>{
     const worker=[r.worker||'-',r.writer&&r.writer!==r.worker?'작성: '+r.writer:'',supervisors.length>1?'감독: '+(r.supervisor||'한도연'):''].filter(Boolean).map(groupedText).join('<br>');
-    return `<td>${escapeHtml(r.date||'-')}<br><span class="grouped-row-number">작업 ${i+1}${j?' (계속)':''}</span></td><td>${escapeHtml(workTimePrintText(r)||'-')}</td><td>${groupedText(r.place||'-')}</td><td>${groupedText(details[j]||'')}${routeText[j]?'<div class="grouped-route-note">운행: '+groupedText(routeText[j])+'</div>':''}</td><td>${worker}</td><td>${groupedText(remarks[j]||'-')}</td><td class="grouped-center">${escapeHtml(route)}</td>`;
+    return `<td>${escapeHtml(r.date||'-')}</td><td>${escapeHtml(workTimePrintText(r)||'-')}</td><td>${groupedText(r.place||'-')}</td><td>${groupedText(details[j]||'')}</td><td>${worker}</td><td>${groupedText(remarks[j]||'-')}</td>`;
    });
   });
-  addTable('3. 작업별 내용','<tr><th style="width:13%">작업일</th><th style="width:12%">작업시간</th><th style="width:12%">작업장소</th><th style="width:26%">작업내용 / 운행경로</th><th style="width:12%">운전자·작업자</th><th style="width:18%">특이사항</th><th style="width:7%">동선</th></tr>',rows,'grouped-jobs-table');
-  for(let i=0;i<group.routes.length;i+=2){const cards=group.routes.slice(i,i+2).map(r=>`<figure class="grouped-route-card"><figcaption>동선 ${r.number}. ${escapeHtml(r.label||'작업 동선')}</figcaption><img src="${r.src}" alt="${escapeHtml(r.label||'작업 동선')}"><div>${escapeHtml(r.route)}</div></figure>`).join('');addUnit(`<section class="grouped-work-section"><h3>4. 운행경로 및 작업 동선${i?' (계속)':''}</h3><div class="grouped-route-grid">${cards}</div></section>`);}
+  addTable('3. 작업별 내용','<tr><th style="width:13%">작업일자</th><th style="width:12%">작업시간</th><th style="width:12%">작업장소</th><th style="width:30%">작업내용</th><th style="width:12%">운전자·작업자</th><th style="width:21%">특이사항</th></tr>',rows,'grouped-jobs-table');
+  for(let i=0;i<group.routes.length;i+=2){const cards=group.routes.slice(i,i+2).map(r=>`<figure class="grouped-route-card"><img src="${r.src}" alt="${escapeHtml(r.label||'작업 동선')}"><figcaption>${escapeHtml(r.label||e.name+' 작업 동선')}</figcaption></figure>`).join('');addUnit(`<section class="grouped-work-section grouped-route-section"><h3>4. 운행경로 및 작업 동선${i?' (계속)':''}</h3><div class="grouped-route-grid">${cards}</div></section>`);}
   pages.forEach((p,i)=>p.querySelector('.grouped-work-page-number').textContent=(i+1)+' / '+pages.length+'장');
  }
 }
