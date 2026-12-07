@@ -2009,11 +2009,11 @@ function makeWorkPrintGroups(records){
  }
  return [...groups.values()];
 }
-function renderGroupedWorkPlans(){
+function renderGroupedWorkPlanCandidate(){
  if(!groupedWorkPrintData)return;
  const sheet=$('printSheet');sheet.innerHTML='';
  const mm=document.createElement('div');mm.style.cssText='position:absolute;width:1mm;height:1mm;visibility:hidden';sheet.appendChild(mm);const pixelsPerMm=mm.getBoundingClientRect().height||96/25.4;mm.remove();
- const measuring=window.matchMedia('print').matches;
+ const measuring=false;
  const maxHeight=273*pixelsPerMm;
  for(const group of groupedWorkPrintData){
   const e=group.equipment,pages=[];
@@ -2055,6 +2055,27 @@ function renderGroupedWorkPlans(){
   for(let i=0;i<group.routes.length;i+=2){const cards=group.routes.slice(i,i+2).map(r=>`<figure class="grouped-route-card"><img src="${r.src}" alt="${escapeHtml(r.label||'작업 동선')}"><figcaption>${escapeHtml(r.label||e.name+' 작업 동선')}</figcaption></figure>`).join('');addUnit(`<section class="grouped-work-section grouped-route-section"><h3>4. 운행경로 및 작업 동선${i?' (계속)':''}</h3><div class="grouped-route-grid">${cards}</div></section>`);}
   pages.forEach((p,i)=>p.querySelector('.grouped-work-page-number').textContent=(i+1)+' / '+pages.length+'장');
  }
+}
+function renderGroupedWorkPlans(){
+ if(!groupedWorkPrintData)return;
+ if(!window.matchMedia('print').matches){renderGroupedWorkPlanCandidate();return;}
+ const original=groupedWorkPrintData,sheet=$('printSheet'),finished=[];
+ const limit=271*96/25.4;
+ function candidate(records){groupedWorkPrintData=makeWorkPrintGroups(records);renderGroupedWorkPlanCandidate();return sheet.querySelector('.grouped-work-page');}
+ function finish(records){const page=candidate(records);const height=page.getBoundingClientRect().height;if(height>limit)page.style.zoom=String(limit/height);finished.push(page.cloneNode(true));}
+ try{
+  for(const group of original){
+   const start=finished.length;let batch=[];
+   for(const record of group.records){
+    const next=[...batch,record],page=candidate(next);
+    if(batch.length&&page.getBoundingClientRect().height>limit){finish(batch);batch=[record];}else batch=next;
+   }
+   if(batch.length)finish(batch);
+   const count=finished.length-start;
+   finished.slice(start).forEach((page,i)=>page.querySelector('.grouped-work-page-number').textContent=(i+1)+' / '+count+'장');
+  }
+  sheet.replaceChildren(...finished);
+ }finally{groupedWorkPrintData=original;}
 }
 window.addEventListener('beforeprint',()=>{if($('printSheet').querySelector('.grouped-work-page'))renderGroupedWorkPlans();});
 async function printWorkPlans(){
