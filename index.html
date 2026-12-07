@@ -469,6 +469,9 @@
  .grouped-work-table thead{display:table-header-group}
 }
 
+#printSheet.grouped-print-measuring{display:block!important;position:fixed!important;left:-10000px!important;top:0!important;width:200mm!important;margin:0!important;padding:0!important;visibility:hidden!important}
+#printSheet.grouped-print-measuring .grouped-work-page{width:200mm;min-height:0;max-height:none;margin:0;overflow:visible}
+
 </style>
 </head>
 <body>
@@ -1812,6 +1815,7 @@ function mapLookupWorkRecord(r){return {
       checks: []
     };}
 let groupedWorkPrintData=null;
+const groupedWorkImageSizes=new Map();
 function groupedText(value){return escapeHtml(value??'').replace(/\n/g,'<br>');}
 function groupedTextParts(value,max=240){const chars=Array.from(String(value||''));const parts=[];for(let i=0;i<chars.length;i+=max)parts.push(chars.slice(i,i+max).join(''));return parts.length?parts:[''];}
 function makeWorkPrintGroups(records){
@@ -1874,15 +1878,15 @@ function renderGroupedWorkPlanCandidate(){
    });
   });
   addTable('3. 작업별 내용','<tr><th style="width:13%">작업일자</th><th style="width:12%">작업시간</th><th style="width:12%">작업장소</th><th style="width:30%">작업내용</th><th style="width:12%">운전자·작업자</th><th style="width:21%">특이사항</th></tr>',rows,'grouped-jobs-table');
-  for(let i=0;i<group.routes.length;i+=2){const cards=group.routes.slice(i,i+2).map(r=>`<figure class="grouped-route-card"><img src="${r.src}" alt="${escapeHtml(r.label||'작업 동선')}"><figcaption>${escapeHtml(r.label||e.name+' 작업 동선')}</figcaption></figure>`).join('');addUnit(`<section class="grouped-work-section grouped-route-section"><h3>4. 운행경로 및 작업 동선${i?' (계속)':''}</h3><div class="grouped-route-grid">${cards}</div></section>`);}
+  for(let i=0;i<group.routes.length;i+=2){const cards=group.routes.slice(i,i+2).map(r=>`<figure class="grouped-route-card"><img src="${r.src}" ${groupedWorkImageSizes.has(r.src)?'width="'+groupedWorkImageSizes.get(r.src).width+'" height="'+groupedWorkImageSizes.get(r.src).height+'"':''} alt="${escapeHtml(r.label||'작업 동선')}"><figcaption>${escapeHtml(r.label||e.name+' 작업 동선')}</figcaption></figure>`).join('');addUnit(`<section class="grouped-work-section grouped-route-section"><h3>4. 운행경로 및 작업 동선${i?' (계속)':''}</h3><div class="grouped-route-grid">${cards}</div></section>`);}
   pages.forEach((p,i)=>p.querySelector('.grouped-work-page-number').textContent=(i+1)+' / '+pages.length+'장');
  }
 }
 function renderGroupedWorkPlans(){
  if(!groupedWorkPrintData)return;
- if(!window.matchMedia('print').matches){renderGroupedWorkPlanCandidate();return;}
  const original=groupedWorkPrintData,sheet=$('printSheet'),finished=[];
- const limit=271*96/25.4;
+ sheet.classList.add('grouped-print-measuring');
+ const limit=268*96/25.4;
  function candidate(records){groupedWorkPrintData=makeWorkPrintGroups(records);renderGroupedWorkPlanCandidate();return sheet.querySelector('.grouped-work-page');}
  function finish(records){const page=candidate(records);const height=page.getBoundingClientRect().height;if(height>limit)page.style.zoom=String(limit/height);finished.push(page.cloneNode(true));}
  try{
@@ -1897,14 +1901,16 @@ function renderGroupedWorkPlans(){
    finished.slice(start).forEach((page,i)=>page.querySelector('.grouped-work-page-number').textContent=(i+1)+' / '+count+'장');
   }
   sheet.replaceChildren(...finished);
- }finally{groupedWorkPrintData=original;}
+ }finally{groupedWorkPrintData=original;sheet.classList.remove('grouped-print-measuring');}
 }
 window.addEventListener('beforeprint',()=>{if($('printSheet').querySelector('.grouped-work-page'))renderGroupedWorkPlans();});
 async function printWorkPlans(){
  if(!lastWorkLookup.length){alert('출력할 조회 결과가 없습니다.');return;}
  try{
-  groupedWorkPrintData=makeWorkPrintGroups(lastWorkLookup);renderGroupedWorkPlans();
+  groupedWorkPrintData=makeWorkPrintGroups(lastWorkLookup);renderGroupedWorkPlanCandidate();
   await Promise.all([document.fonts.ready,...[...$('printSheet').querySelectorAll('img')].map(i=>i.decode().catch(()=>{}))]);
+  for(const img of $('printSheet').querySelectorAll('img')){if(img.naturalWidth&&img.naturalHeight)groupedWorkImageSizes.set(img.getAttribute('src'),{width:img.naturalWidth,height:img.naturalHeight});}
+  renderGroupedWorkPlans();
   window.print();
  }catch(err){console.error(err);alert('장비별 작업계획서를 준비하지 못했습니다. 다시 조회해주세요.');}
 }
