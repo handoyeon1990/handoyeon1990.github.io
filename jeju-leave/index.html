@@ -9,15 +9,21 @@
 @media(max-width:800px){header{height:60px;font-size:15px}.logo{width:60px}.user b,.user small{display:none}nav{position:static;display:flex;min-height:0;width:100%;padding:3px;overflow:auto}nav button{min-width:68px;margin:0;font-size:11px;padding:8px 0}main{margin:0;padding:18px 3%}h1{font-size:21px}.stats{grid-template-columns:1fr 1fr}.stat b{font-size:22px}.stat{padding:12px}.tile{width:37px;height:37px}.card{padding:12px}.day{min-height:67px;padding:2px}.event{font-size:10px}.flex{gap:5px}.grid{gap:10px}.row{flex-wrap:wrap}.paper{margin:0}.cal{grid-template-columns:repeat(7,minmax(0,1fr))}.primary{padding:9px 12px}}
 @page{size:A4 portrait;margin:10mm}@media print{body{background:white}body>*:not(#print){display:none!important}#print{display:block}.paper{margin:0;padding:5mm;break-after:page}.paper:last-child{break-after:auto}.paper tr{break-inside:avoid}}
 @media(max-width:520px){header .user .avatar{display:none}header .user button{font-size:12px;padding:5px}header .flex{gap:3px}.logo{width:48px}header{font-size:14px;flex-wrap:wrap;height:auto;min-height:60px}}.letterDesk{display:grid;grid-template-columns:minmax(340px, .88fr) minmax(440px,1.3fr);gap:20px;align-items:start}
-.letterDesk .card{padding:19px}.letterDesk h3{margin:16px 0 10px}.letterDesk .grid{gap:12px;margin:14px 0}.letterDesk textarea{width:100%;resize:vertical;font:inherit;color:inherit;border:1px solid #dce4e9;border-radius:8px;padding:10px;min-height:78px}.letterDesk input,.letterDesk select{width:100%;margin:4px 0 0}.letterDesk button{padding:8px 11px}.letterDesk .tools{display:flex;gap:8px;flex-wrap:wrap}.letterDesk .tools button{flex:1;white-space:nowrap}.letterDesk button.selected{background:#e0f7f5;color:#007f81;border-color:#008d90}.letterDesk .itemGrid{display:grid;grid-template-columns:22px 1fr auto;gap:5px;margin:8px 0;align-items:start}.letterDesk .itemGrid.attach{grid-template-columns:22px 1fr 76px auto;align-items:center}.itemGrid strong{color:var(--teal);padding-top:8px}.itemGrid button{padding:7px}.letterDesk .proof{position:sticky;top:6px;max-height:96vh;overflow:auto;background:#e6ecef;padding:0 12px 12px}.proof>.row{position:sticky;top:0;background:#e6ecef;padding:12px 0;z-index:2}.sheetSlot{margin:0 auto 14px}.letterPage{position:relative;box-sizing:border-box;background:white;width:190mm;height:276mm;color:#000;letter-spacing:0;font:13pt/1.65 Batang,"바탕","Noto Serif KR",serif;transform-origin:top left;word-break:normal;overflow-wrap:anywhere;text-align:left}
-.letterFlow{position:absolute;inset:6mm 9mm 41mm;overflow:hidden}
-.letterBrand,.letterSeal{display:flex;align-items:center;justify-content:center;gap:4mm;font-weight:bold;white-space:nowrap}
-.letterBrand{font-size:18pt;line-height:1.4;letter-spacing:.3pt}.letterCorp{font-size:11pt;line-height:1.12;display:grid;gap:1mm;letter-spacing:1pt}
-.letterContact{font:10pt/1.6 "Malgun Gothic",sans-serif;text-align:center;border-bottom:4px double #000;padding:2mm 0 1mm;white-space:nowrap}
+.letterDesk .card{padding:19px}.letterDesk h3{margin:16px 0 10px}.letterDesk .grid{gap:12px;margin:14px 0}.letterDesk textarea{width:100%;resize:vertical;font:inherit;color:inherit;border:1px solid #dce4e9;border-radius:8px;padding:10px;min-height:78px}.letterDesk input,.letterDesk select{width:100%;margin:4px 0 0}.letterDesk button{padding:8px 11px}.letterDesk .tools{display:flex;gap:8px;flex-wrap:wrap}.letterDesk .tools button{flex:1;white-space:nowrap}.letterDesk button.selected{background:#e0f7f5;color:#007f81;border-color:#008d90}.letterDesk .itemGrid{display:grid;grid-template-columns:22px 1fr auto;gap:5px;margin:8px 0;align-items:start}.letterDesk .itemGrid.attach{grid-template-columns:22px 1fr 76px auto;align-items:center}.itemGrid strong{color:var(--teal);padding-top:8px}.itemGrid button{padding:7px}.letterDesk .proof{position:sticky;top:6px;max-height:96vh;overflow:auto;background:#e6ecef;padding:0 12px 12px}.proof>.row{position:sticky;top:0;background:#e6ecef;padding:12px 0;z-index:2}.sheetSlot{margin:0 auto 14px}.letterPage{position:relative;box-sizing:border-box;background:white;width:190mm;height:276mm;color:#000;letter-spacing:0;font-size:13pt;line-height:1.65;transform-origin:top left;word-break:normal;overflow-wrap:anywhere;text-align:left}
+.letterPage,.letterPage *{font-family:"한양신명조","HY신명조","HYSinMyeongJo-Medium","H2mjsM","바탕",Batang,"Noto Serif KR",serif}
+.letterFlow{position:absolute;inset:6mm 9mm 46mm;overflow:hidden}
+.letterBrand,.letterSeal{display:flex;align-items:center;justify-content:center;white-space:nowrap;font-size:15pt;font-weight:700}
+.letterBrand{gap:3mm;line-height:1.25;margin-top:8.5mm}
+.letterCorp{display:grid;width:10mm;font-size:11pt;line-height:1.15;gap:1.5mm;flex:none}
+.letterCorp>div,.letterSealNames>div{display:flex;align-items:center;justify-content:space-between}
+.letterContact{display:flex;align-items:baseline;justify-content:space-between;padding:0 1mm;margin-top:6.3mm;font-size:12pt;line-height:1.2;white-space:nowrap}
+.letterContact span{display:inline-block;letter-spacing:-.05em}
+.letterRule{display:flex;justify-content:space-between;align-items:center;width:100%;font-size:9.6pt;line-height:1.06;white-space:nowrap}
+.letterRule span{display:block;text-align:center;width:2%;min-width:0}
 .letterMeta{position:relative;margin:4mm 0 0;min-height:10em}.letterMeta.withSign{padding-right:88mm}
 .letterMetaLine,.letterTopic{display:grid;grid-template-columns:22mm 1fr;column-gap:3mm;white-space:pre-wrap}.letterMetaLine{line-height:250%}.letterMetaLine b,.letterTopic b{display:block;text-align:justify;text-align-last:justify;font-weight:normal;white-space:nowrap}
 .letterTopic{font-size:12pt;line-height:1.55;padding:10.85pt 0 1.8mm;border-bottom:.25mm solid #000;font-weight:400;margin-bottom:5mm}.letterTopic b,.letterTopic span{font-weight:400}
-.letterMeta .signBox{position:absolute;top:0;right:0;width:84.44mm;table-layout:fixed;font:normal 12pt/1.12 Batang,"바탕","Noto Serif KR",serif;border-collapse:collapse;border-spacing:0}
+.letterMeta .signBox{position:absolute;top:0;right:0;width:84.44mm;table-layout:fixed;font-size:12pt;font-weight:400;line-height:1.12;border-collapse:collapse;border-spacing:0}
 .signBox td{border:.15mm solid #000;background:none;color:#000;vertical-align:middle;white-space:nowrap;text-align:center;padding:0 .45mm;font:inherit;letter-spacing:0}
 .signBox tr:nth-child(1),.signBox tr:nth-child(2){height:7.87mm}
 .signBox tr:nth-child(3){height:11.88mm}
@@ -30,7 +36,10 @@
 .signBox .signRole{word-spacing:1.3mm}
 
 .letterPara{display:grid;grid-template-columns:9mm 1fr;white-space:pre-wrap;line-height:1.65;padding-top:2mm}.letterPara>span{text-align:right;padding-right:2mm}.letterPara.attachLine{grid-template-columns:20mm 1fr;line-height:1.5}.letterPara.attachStart{padding-top:6mm}
-.letterSeal{position:absolute;bottom:9mm;left:0;right:0;line-height:1.65;font-size:18pt;letter-spacing:3pt}.letterSeal>div:last-child{text-align:justify;text-align-last:justify;width:102mm}.letterSeal .letterCorp{font-size:13pt}.letterPageNo{position:absolute;bottom:1mm;left:0;right:0;text-align:center;font:10pt serif}
+.letterSeal{position:absolute;bottom:25mm;left:0;right:0;text-align:center;line-height:1.38}
+.letterSealNames{position:relative;width:72mm}
+.letterSeal>.letterCorp{position:absolute;right:calc(50% + 39mm);top:0;gap:1.4mm}
+.letterPageNo{position:absolute;bottom:1mm;left:0;right:0;text-align:center;font-size:10pt}
 @media(max-width:1030px){.letterDesk{grid-template-columns:1fr}.letterDesk .proof{position:relative;max-height:none;top:0}}
 @media(max-width:520px){.letterDesk .card{padding:12px}.letterDesk .grid{grid-template-columns:1fr}.letterDesk .itemGrid.attach{grid-template-columns:18px 1fr 68px auto}}
 @media print{.letterPage{break-inside:avoid;break-after:page;transform:none!important}.letterPage:last-child{break-after:auto}}
@@ -189,7 +198,7 @@ async function deleteDoc(i){
 let doc=D.docs[i];if(!doc||busy)return
 if(confirm(doc.n+' 님의 재직증명서 발급 이력 1건을 삭제할까요?\n제 '+doc.num+' 호 · '+doc.d+'\n삭제 후에는 이 이력으로 재출력할 수 없습니다.'))await save(data=>data.docs.splice(i,1))}
 function historyList(){return '<section class=card>'+pick()+table('발급일|발급번호|성명|서류|용도|처리자|관리',D.docs.flatMap((x,i)=>filter&&x.id!==filter?[]:[`<tr><td>${esc(x.d)}</td><td>${esc(x.num)}</td><td>${esc(x.n)}</td><td>재직증명서</td><td>${esc(x.why)}</td><td>${esc(x.by)}</td><td>${btn('재출력','reprintDoc('+i+')','link')} ${btn('삭제','deleteDoc('+i+')','danger')}</td></tr>`]))+'</section>'}
-function freshLetter(){return {key:'',type:'시행문',no:'',date:today,to:'',ref:'',subject:'',body:[''],files:[]}}
+function freshLetter(){return {key:'',type:'시행문',phone:'2925',no:'',date:today,to:'',ref:'',subject:'',body:[''],files:[]}}
 let draft=freshLetter(),dirty=false,letterObserver,letterTimer
 function letterField(caption,key,type='text',hint=''){
 return `<label>${caption}<input type="${type}" value="${esc(draft[key])}" placeholder="${esc(hint)}" oninput="editLetter('${key}',this.value)"></label>`}
@@ -197,12 +206,12 @@ function letterPanel(){
 return `<div class=letterDesk><section class=card><div class=row><h2>문서 정보</h2>${btn('새 공문','openLetter(-1)')}</div>
 <label style="margin:14px 0">저장 문서<select onchange="openLetter(+this.value)"><option value="-1">새 공문</option>${(D.letters||[]).map((d,i)=>'<option value="'+i+'" '+(draft.key===d.key?'selected':'')+'>'+esc(d.date+' · '+letterNumber(d.no)+' · '+d.subject)+'</option>').join('')}</select></label>
 <div class=tools>${['시행문','기안문'].map((x,i)=>btn(x,'setKind('+i+')',draft.type===x?'selected':'')).join('')}</div>
-<div class=grid>${letterField('접수번호','no','text','제물류 제000호')}${letterField('시행일자','date','date')}${letterField('수신','to')}${letterField('참조','ref')}</div>${letterField('제목','subject')}
+<div class=grid>${letterField('접수번호','no','text','제물류 제000호')}${letterField('시행일자','date','date')}${letterField('수신','to')}${letterField('참조','ref')}</div><label>상단 전화번호<select onchange="editLetter('phone',this.value)">${['2925','1990'].map(n=>'<option value="'+n+'" '+(officePhone(draft)===n?'selected':'')+'>(064) 752 - '+n+'</option>').join('')}</select></label><div style="margin-top:12px">${letterField('제목','subject')}</div>
 <div class=row><h3>본문</h3>${btn('＋ 항목 추가','addLine(false)','link')}</div><div id=paragraphs>${lineInputs(false)}</div>
 <div class=row><h3>붙임</h3>${btn('＋ 붙임 추가','addLine(true)','link')}</div><div id=attachments>${lineInputs(true)}</div>
 <div class=tools style="margin-top:20px">${btn(draft.key?'수정 저장':'저장','storeLetter()','on')}${btn('공문 인쇄','printLetter()','primary')}</div><div id=letterState class=sub style="margin-top:10px">${dirty?'저장하지 않은 변경사항이 있습니다.':''}</div></section>
 <section class="card proof"><div class=row><h2>인쇄 미리보기</h2><small id=sheetCount></small></div><div id=letterPages></div></section></div>`}
-function lineInputs(files){return (files?draft.files:draft.body).map((v,i)=>`<div class="itemGrid ${files?'attach':''}"><strong>${i+1}.</strong>${files?`<input aria-label="붙임 ${i+1} 내용" placeholder="붙임 내용" value="${esc(v.title)}" oninput="draft.files[${i}].title=this.value;changedLetter()"><select aria-label="붙임 ${i+1} 부수" onchange="draft.files[${i}].count=+this.value;changedLetter()">${Array.from({length:100},(_,n)=>'<option value="'+(n+1)+'" '+(n+1===v.count?'selected':'')+'>'+(n+1)+'부</option>').join('')}</select>`:`<textarea rows=3 aria-label="본문 ${i+1}" placeholder="내용을 입력하세요" oninput="draft.body[${i}]=this.value;changedLetter()">${esc(v)}</textarea>`}${btn('×','dropLine('+files+','+i+')','plain danger')}</div>`).join('')}
+function lineInputs(files){return (files?draft.files:draft.body).map((v,i)=>`<div class="itemGrid ${files?'attach':''}"><strong>${i+1}.</strong>${files?`<input aria-label="붙임 ${i+1} 내용" placeholder="붙임 내용" value="${esc(v.title)}" oninput="draft.files[${i}].title=this.value;changedLetter()"><select aria-label="붙임 ${i+1} 부수" onchange="draft.files[${i}].count=+this.value;changedLetter()">${v.count>9?'<option hidden disabled selected>'+esc(v.count)+'부</option>':''}${Array.from({length:9},(_,n)=>'<option value="'+(n+1)+'" '+(n+1===v.count?'selected':'')+'>'+(n+1)+'부</option>').join('')}</select>`:`<textarea rows=3 aria-label="본문 ${i+1}" placeholder="내용을 입력하세요" oninput="draft.body[${i}]=this.value;changedLetter()">${esc(v)}</textarea>`}${btn('×','dropLine('+files+','+i+')','plain danger')}</div>`).join('')}
 function editLetter(k,v){draft[k]=v;changedLetter()}
 function changedLetter(){dirty=true;$('#letterState').textContent='저장하지 않은 변경사항이 있습니다.';clearTimeout(letterTimer);letterTimer=setTimeout(drawLetter,100)}
 function addLine(files){(files?draft.files:draft.body).push(files?{title:'',count:1}:'');let el=$(files?'#attachments':'#paragraphs');el.innerHTML=lineInputs(files);changedLetter();el.lastElementChild.querySelector('textarea,input').focus()}
@@ -219,7 +228,12 @@ let copy=structuredClone(draft);if(!copy.key)copy.key=crypto.randomUUID()
 let pane=$('.letterDesk');pane.inert=true
 try{let ok=await save(d=>{d.letters??=[];let i=d.letters.findIndex(x=>x.key===copy.key);if(i<0)d.letters.unshift(copy);else d.letters[i]=copy})
 if(ok){draft=copy;dirty=false;render()}}finally{pane.inert=false}}
-function corp(){return '<div class=letterCorp><div>사 단</div><div>법 인</div></div>'}
+function officePhone(d){return d.phone==='2925'?'2925':'1990'}
+function letterChars(str){return '<div>'+Array.from(str,c=>'<span>'+c+'</span>').join('')+'</div>'}
+function corp(){return '<div class=letterCorp>'+letterChars('사단')+letterChars('법인')+'</div>'}
+function letterHead(d){
+return `<div class=letterBrand>${corp()}<div>한국항만물류협회 제주항만물류협회</div></div><div class=letterContact><span>우 63280</span><span>제주특별자치도 제주시 임항로 111</span><span>/</span><span>☏ (064) 752 - ${officePhone(d)}</span><span>FAX 757 - 7975</span></div><div class=letterRule aria-hidden="true">${'<span>▩</span>'.repeat(50)}</div>`
+}
 function officeHeader(d){
 let sign=d.type==='시행문',date=d.date?d.date.split('-').join('. ')+'.':''
 let approval=`<table class="signBox" aria-label="결재표"><colgroup><col style="width:21.07%"><col style="width:29.38%"><col style="width:30.11%"><col style="width:19.44%"></colgroup><tbody>
@@ -229,8 +243,8 @@ let approval=`<table class="signBox" aria-label="결재표"><colgroup><col style
 <tr><td class="signRole">과 장</td><td></td><td colspan="2"></td></tr>
 <tr><td class="signRole">주 임</td><td></td><td></td><td class="signAssist">협 조</td></tr>
 </tbody></table>`
-return `<div class=letterBrand>${corp()}<div>한국항만물류협회 제주항만물류협회</div></div><div class=letterContact>우 63280　제주특별자치도 제주시 임항로 111　/　☏ (064) 752 - 1990　 FAX 757 - 7975</div><div class="letterMeta ${sign?'withSign':''}">${sign?approval:''}${[['접수번호',letterNumber(d.no)],['시행일자',date],['수신',d.to],['참조',d.ref]].map(([k,v])=>'<div class=letterMetaLine><b>'+k+'</b><span>'+esc(v)+'</span></div>').join('')}</div><div class=letterTopic><b>제목</b><span>${esc(d.subject)}</span></div>`}
-function seal(){return '<div class=letterSeal>'+corp()+'<div><div>한국항만물류협회</div><div>제주항만물류협회장</div></div></div>'}
+return `${letterHead(d)}<div class="letterMeta ${sign?'withSign':''}">${sign?approval:''}${[['접수번호',letterNumber(d.no)],['시행일자',date],['수신',d.to],['참조',d.ref]].map(([k,v])=>'<div class=letterMetaLine><b>'+k+'</b><span>'+esc(v)+'</span></div>').join('')}</div><div class=letterTopic><b>제목</b><span>${esc(d.subject)}</span></div>`}
+function seal(){return '<div class=letterSeal>'+corp()+'<div class=letterSealNames>'+letterChars('한국항만물류협회')+letterChars('제주항만물류협회장')+'</div></div>'}
 function letterParts(d){
 let body=d.body.map(t=>t.trim()).filter(Boolean),files=d.files.filter(x=>x.title.trim()),out=body.map((t,i)=>({label:(i+1)+'.',value:t,css:''}))
 files.forEach((x,i)=>out.push({label:i?'':'붙 임 :',value:(files.length>1?(i+1)+'. ':'')+x.title.trim()+'　'+x.count+'부.',css:'attachLine'+(i?'':' attachStart')}))
