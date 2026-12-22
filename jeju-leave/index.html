@@ -14,10 +14,21 @@
 .letterBrand,.letterSeal{display:flex;align-items:center;justify-content:center;gap:4mm;font-weight:bold;white-space:nowrap}
 .letterBrand{font-size:18pt;line-height:1.4;letter-spacing:.3pt}.letterCorp{font-size:11pt;line-height:1.12;display:grid;gap:1mm;letter-spacing:1pt}
 .letterContact{font:10pt/1.6 "Malgun Gothic",sans-serif;text-align:center;border-bottom:4px double #000;padding:2mm 0 1mm;white-space:nowrap}
-.letterMeta{position:relative;margin:4mm 0 0;min-height:10em}.letterMeta.withSign{padding-right:59mm}
+.letterMeta{position:relative;margin:4mm 0 0;min-height:10em}.letterMeta.withSign{padding-right:88mm}
 .letterMetaLine,.letterTopic{display:grid;grid-template-columns:22mm 1fr;column-gap:3mm;white-space:pre-wrap}.letterMetaLine{line-height:250%}.letterMetaLine b,.letterTopic b{display:block;text-align:justify;text-align-last:justify;font-weight:normal;white-space:nowrap}
-.letterTopic{line-height:1.55;padding:calc(2.8em - 1.25em - .775em) 0 1.8mm;border-bottom:1.5px solid black;font-weight:bold;margin-bottom:5mm}.letterTopic b{font-weight:bold}
-.letterMeta .signBox{position:absolute;top:0;right:0;width:55mm;table-layout:fixed;font:10.5pt/1.1 Batang,"바탕",serif;border-collapse:collapse}.signBox td{height:7.7mm;padding:0 1mm;border:1px solid #111;color:black;text-align:center;white-space:nowrap;vertical-align:middle}.signBox .signBlank{height:10mm}
+.letterTopic{font-size:12pt;line-height:1.55;padding:10.85pt 0 1.8mm;border-bottom:.25mm solid #000;font-weight:400;margin-bottom:5mm}.letterTopic b,.letterTopic span{font-weight:400}
+.letterMeta .signBox{position:absolute;top:0;right:0;width:84.44mm;table-layout:fixed;font:normal 12pt/1.12 Batang,"바탕","Noto Serif KR",serif;border-collapse:collapse;border-spacing:0}
+.signBox td{border:.15mm solid #000;background:none;color:#000;vertical-align:middle;white-space:nowrap;text-align:center;padding:0 .45mm;font:inherit;letter-spacing:0}
+.signBox tr:nth-child(1),.signBox tr:nth-child(2){height:7.87mm}
+.signBox tr:nth-child(3){height:11.88mm}
+.signBox tr:nth-child(4){height:9.52mm}
+.signBox tr:nth-child(5){height:10.82mm}
+.signBox .signYears{text-align:right;padding-right:3.5mm}
+.signBox .signChief{line-height:1.26}
+.signBox .signAssist{font-size:11pt}
+.signBox .signChair{word-spacing:13mm}
+.signBox .signRole{word-spacing:1.3mm}
+
 .letterPara{display:grid;grid-template-columns:9mm 1fr;white-space:pre-wrap;line-height:1.65;padding-top:2mm}.letterPara>span{text-align:right;padding-right:2mm}.letterPara.attachLine{grid-template-columns:20mm 1fr;line-height:1.5}.letterPara.attachStart{padding-top:6mm}
 .letterSeal{position:absolute;bottom:9mm;left:0;right:0;line-height:1.65;font-size:18pt;letter-spacing:3pt}.letterSeal>div:last-child{text-align:justify;text-align-last:justify;width:102mm}.letterSeal .letterCorp{font-size:13pt}.letterPageNo{position:absolute;bottom:1mm;left:0;right:0;text-align:center;font:10pt serif}
 @media(max-width:1030px){.letterDesk{grid-template-columns:1fr}.letterDesk .proof{position:relative;max-height:none;top:0}}
@@ -211,7 +222,13 @@ if(ok){draft=copy;dirty=false;render()}}finally{pane.inert=false}}
 function corp(){return '<div class=letterCorp><div>사 단</div><div>법 인</div></div>'}
 function officeHeader(d){
 let sign=d.type==='시행문',date=d.date?d.date.split('-').join('. ')+'.':''
-let approval='<table class=signBox><colgroup><col style="width:24%"><col style="width:26%"><col style="width:22%"><col style="width:28%"></colgroup><tr><td>취 급</td><td></td><td colspan=2>회　장</td></tr><tr><td>보 존</td><td>　년</td><td>사 업</td><td>소 장</td></tr><tr><td>전 결</td><td></td><td>과 장</td><td></td></tr><tr><td class=signBlank>주 임</td><td colspan=3></td></tr><tr><td>협 조</td><td colspan=3></td></tr></table>'
+let approval=`<table class="signBox" aria-label="결재표"><colgroup><col style="width:21.07%"><col style="width:29.38%"><col style="width:30.11%"><col style="width:19.44%"></colgroup><tbody>
+<tr><td class="signRole">취 급</td><td></td><td class="signChair" colspan="2">회 장</td></tr>
+<tr><td class="signRole">보 존</td><td class="signYears">년</td><td colspan="2" rowspan="2"></td></tr>
+<tr><td class="signRole signChief">사 업<br>소 장</td><td class="signRole">전 결</td></tr>
+<tr><td class="signRole">과 장</td><td></td><td colspan="2"></td></tr>
+<tr><td class="signRole">주 임</td><td></td><td></td><td class="signAssist">협 조</td></tr>
+</tbody></table>`
 return `<div class=letterBrand>${corp()}<div>한국항만물류협회 제주항만물류협회</div></div><div class=letterContact>우 63280　제주특별자치도 제주시 임항로 111　/　☏ (064) 752 - 1990　 FAX 757 - 7975</div><div class="letterMeta ${sign?'withSign':''}">${sign?approval:''}${[['접수번호',letterNumber(d.no)],['시행일자',date],['수신',d.to],['참조',d.ref]].map(([k,v])=>'<div class=letterMetaLine><b>'+k+'</b><span>'+esc(v)+'</span></div>').join('')}</div><div class=letterTopic><b>제목</b><span>${esc(d.subject)}</span></div>`}
 function seal(){return '<div class=letterSeal>'+corp()+'<div><div>한국항만물류협회</div><div>제주항만물류협회장</div></div></div>'}
 function letterParts(d){
