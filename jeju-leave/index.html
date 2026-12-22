@@ -204,9 +204,16 @@ function freshLetter(){return {key:'',type:'시행문',phone:'2925',no:'',date:t
 let draft=freshLetter(),dirty=false,letterObserver,letterTimer
 function letterField(caption,key,type='text',hint=''){
 return `<label>${caption}<input type="${type}" value="${esc(draft[key])}" placeholder="${esc(hint)}" oninput="editLetter('${key}',this.value)"></label>`}
+function letterOptions(){
+const list=D.letters||[],label=d=>String(d.subject||'').trim()||'제목 없음',counts=new Map()
+for(let d of list)counts.set(label(d),(counts.get(label(d))||0)+1)
+return list.map((d,i)=>{
+const title=label(d),details=letterNumber(d.no)+' · '+d.date
+return '<option value="'+i+'" title="'+esc(title+' · '+details)+'" '+(draft.key===d.key?'selected':'')+'>'+esc(counts.get(title)>1?title+' · '+details:title)+'</option>'
+}).join('')}
 function letterPanel(){
 return `<div class=letterDesk><section class=card><div class=row><h2>문서 정보</h2>${btn('새 공문','openLetter(-1)')}</div>
-<label style="margin:14px 0">저장 문서<select onchange="openLetter(+this.value)"><option value="-1">새 공문</option>${(D.letters||[]).map((d,i)=>'<option value="'+i+'" '+(draft.key===d.key?'selected':'')+'>'+esc(d.date+' · '+letterNumber(d.no)+' · '+d.subject)+'</option>').join('')}</select></label>
+<label style="margin:14px 0">저장 문서<select onchange="openLetter(+this.value)"><option value="-1">새 공문</option>${letterOptions()}</select></label>
 <div class=tools>${['시행문','기안문'].map((x,i)=>btn(x,'setKind('+i+')',draft.type===x?'selected':'')).join('')}</div>
 <div class=grid>${letterField('문서번호','no','text','제물류 제000호')}${letterField('시행일자','date','date')}${letterField('수신','to')}${letterField('참조','ref')}</div><label>상단 전화번호<select onchange="editLetter('phone',this.value)">${['2925','1990'].map(n=>'<option value="'+n+'" '+(officePhone(draft)===n?'selected':'')+'>(064) 752 - '+n+'</option>').join('')}</select></label><div style="margin-top:12px">${letterField('제목','subject')}</div>
 <div class=row><h3>본문</h3>${btn('＋ 항목 추가','addLine(false)','link')}</div><div id=paragraphs>${lineInputs(false)}</div>
