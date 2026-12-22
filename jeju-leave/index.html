@@ -94,7 +94,12 @@ form(id?'직원 정보 수정':'직원 등록',field('성명','n',x.n,'text','re
 if(!v.n.trim()||!v.j.trim())return alert('성명과 직위를 입력하세요.')
 if(v.t==='계약직'&&!v.start)return alert('계약 시작일을 선택하세요.')
 if(v.t!=='계약직')v.start=''
-save(d=>{let z={...x,...v};if(id)d.staff[d.staff.findIndex(p=>p.id===id)]=z;else d.staff.push(z)})},id&&!D.logs.some(z=>z.id===id)&&!D.docs.some(z=>z.id===id)&&D.staff.length>1?btn('삭제','if(confirm("직원 정보를 삭제할까요?"))save(d=>{d.staff=d.staff.filter(z=>z.id!=='+id+')})','danger'):'')}
+save(d=>{let z={...x,...v};if(id)d.staff[d.staff.findIndex(p=>p.id===id)]=z;else d.staff.push(z)})},id&&!D.logs.some(z=>z.id===id)&&!D.docs.some(z=>z.id===id)&&D.staff.length>1?btn('삭제','removeEmployee('+id+')','danger'):'')}
+function removeEmployee(id){
+const person=staff(id)
+if(!person||busy||D.staff.length<2||D.logs.some(x=>x.id===id)||D.docs.some(x=>x.id===id))return
+if(confirm(person.n+' 님의 직원 정보를 삭제할까요?'))return save(d=>{d.staff=d.staff.filter(x=>x.id!==id)})
+}
 function grant(id){let x=staff(id),q=quota(x)
 form(esc(x.n)+' · '+Y+'년 휴가일수','<div class="sub full">발생 기준 · '+basis(x)+'<br>해당 연도에 부여할 일수를 확인해 입력하세요.</div>'+field('연차','b',q.b??'','number','required min=0 step=0.5')+field('근속가산일수','a',q.a||0,'number','required min=0 step=0.5')+'<div class="full sub">사용 '+q.u+'일 · 변경된 일수는 '+Y+'년 대장에만 반영됩니다.</div>',v=>save(d=>{d.staff.find(z=>z.id===id).q[Y]=[+v.b,+v.a]}))}
 function ledger(){return `<section class=card><div class=row>${arrows(true)}<div class="flex wrap">${pick()}${btn('전체 현황 인쇄','printLedger()')}${btn('개별일지 인쇄','individual()','on')}</div></div>${table('성명|발생 기준|근속가산|연차|계|사용|잔여|사용일자|관리',D.staff.filter(x=>!filter||filter===x.id).map(x=>{let {a,b,u,t,r}=quota(x);return `<tr><td>${esc(x.n)}</td><td>${basis(x)}</td><td>${a??'–'}</td><td>${b??'–'}</td><td>${t??'–'}</td><td>${u}</td><td class=link>${r}</td><td style="max-width:300px;white-space:normal">${dates(x).map(short).join(', ')||'–'}</td><td>${btn('일수 설정','grant('+x.id+')')} ${btn('개별일지','individual('+x.id+')')}</td></tr>`}))}</section>`}
