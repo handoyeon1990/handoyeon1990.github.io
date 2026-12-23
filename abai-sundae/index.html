@@ -119,7 +119,7 @@ function table(list){
  return `<div class="table"><div class="tableHead"><span>날짜 · 시간</span><span>잔치 종류</span><span>예약자</span><span>음식 목록</span><span>인원</span><span class="price">인당 단가</span><span class="price">총액</span></div>${list.map(b=>act('edit',`<span>${page==='list'&&all?b.date.slice(0,4)+'.':''}${b.date.slice(5).replace('-','.')} (${dayName(b.date)}) <b>${b.time}</b></span>${tag(b)}<span>${esc(b.name)||'—'}</span><span class="food">${esc(b.food.replace(/\n/g,', '))}</span><span>${num(b.people)}명</span><span class="price per">${money(b.cost)}</span><span class="price">${money(b.people*b.cost)}</span>${ico('right',17)}`,'tableRow',`data-id="${b.id}"`)).join('')}</div>`
 }
 function setList(){
- const list=entries().filter(b=>(all||inMonth(b.date))&&(!filter||b.type===filter)&&[b.name,b.phone,b.food,b.type,b.note,b.date].join(' ').toLowerCase().includes(query.trim().toLowerCase()));
+ const list=entries().filter(b=>(all||inMonth(b.date))&&(!filter||b.type===filter)&&[b.name,b.phone,b.phone.replace(/\D/g,''),b.food,b.type,b.note,b.date].join(' ').toLowerCase().includes(query.trim().toLowerCase()));
  $('#result').innerHTML=`<div class="between wrap" style="margin-top:20px"><h3>예약 ${list.length}건</h3><span class="sub">${num(list.reduce((s,b)=>s+b.people,0))}명 · 총 ${money(list.reduce((s,b)=>s+b.people*b.cost,0))}</span></div>`+table(list);
 }
 
@@ -170,9 +170,9 @@ function booking(id){
  const b=db.items.find(b=>b.id===id)||{id:uid(),date:selected,time:'12:00',type:types[0],people:'',cost:'',name:'',phone:'',food:'',note:''};editing=b.id;
  popup(id?'예약 수정':'예약 등록',`<div class="pair when"><label>날짜<input type="date" name="date" required value="${b.date}" min="1000-01-01" max="9999-12-31"></label><label>시간<input type="time" name="time" required value="${b.time}"></label></div>
  <div role="group" aria-label="잔치 종류"><div class="label">잔치 종류</div><div class="choice">${types.map(t=>`<label><input type="radio" name="type" value="${t}" ${t===b.type?'checked':''}><span>${t}</span></label>`).join('')}</div></div>
- <div class="pair"><label>예약자 <small>(선택)</small><input name="name" maxlength="80" placeholder="이름 또는 단체명" value="${esc(b.name)}"></label><label>연락처 <small>(선택)</small><input type="tel" name="phone" maxlength="40" placeholder="전화번호" value="${esc(b.phone)}"></label></div>
- <label>음식 목록<textarea name="food" rows="2" required maxlength="1500" placeholder="예) 아바이순대, 수육, 순댓국">${esc(b.food)}</textarea></label><div class="quickFood">${recent.map(n=>act("food",esc(n),"chip")).join("")}</div>
- <div class="pair"><label>인원 (명)<input name="people" inputmode="numeric" type="number" min="1" max="99999" required placeholder="인원 입력" value="${b.people}"></label><label>인당 단가 (원)<input name="cost" inputmode="numeric" type="text" maxlength="11" required placeholder="단가 입력" value="${b.cost===''?'':num(b.cost)}"></label></div>
+ <div class="pair"><label>예약자 <small>(선택)</small><input name="name" autocomplete="off" maxlength="80" placeholder="이름 또는 단체명" value="${esc(b.name)}"></label><label>연락처 <small>(선택)</small><input type="tel" autocomplete="off" name="phone" maxlength="40" placeholder="전화번호" value="${esc(b.phone)}"></label></div>
+ <label>음식 목록<textarea name="food" rows="2" required maxlength="1500" placeholder="예) 아바이순대, 수육, 순댓국">${esc(b.food)}</textarea></label><div class="quickFood">${recent.map(n=>act("food",esc(n),"chip",'aria-pressed="'+b.food.split(/[,，\n]/).map(s=>s.trim()).includes(n)+'"')).join("")}</div>
+ <div class="pair"><label>인원 (명)<input name="people" inputmode="numeric" type="number" min="1" max="99999" required placeholder="인원 입력" value="${b.people}"></label><label>인당 단가 (원)<input name="cost" inputmode="numeric" autocomplete="off" type="text" maxlength="11" required placeholder="단가 입력" value="${b.cost===''?'':num(b.cost)}"></label></div>
  <div class="sum between"><span>예약 총액</span><strong id="total">${money(b.people*b.cost)}</strong></div>
  <label>메모 <small>(선택)</small><textarea name="note" rows="2" maxlength="1500" placeholder="배달 주소나 요청 사항을 적어 주세요">${esc(b.note)}</textarea></label>`,id?'수정 완료':'예약 저장',async f=>{
   const item={...Object.fromEntries(f),id:b.id,food:f.get('food').trim(),people:Number(f.get('people')),cost:Number(f.get('cost').replaceAll(',',''))};
@@ -213,6 +213,7 @@ function changeDate(s){if(validDate(s)){selected=s;render()}}
 document.addEventListener('click',async e=>{
  const el=e.target.closest('[data-a]');if(!el||busy)return;
  const a=el.dataset.a;
+ if(a==='retry')return connect(access);
  if(a==='connect'){return connect($('#secret').value.trim().split('#k=').pop())}
  if(!connected)return;
  if(['home','list','staff'].includes(a))return navigate(a);
@@ -223,7 +224,7 @@ document.addEventListener('click',async e=>{
  if(['prev','next','back','forward'].includes(a)){
   let d=dt(selected);if(['prev','next'].includes(a)){d.setDate(1);d.setMonth(d.getMonth()+(a==='prev'?-1:1))}else d.setDate(d.getDate()+(a==='back'?-1:1));return changeDate(iso(d))
  }
- if(a==='refresh'){status('확인 중');sync();return}
+ if(a==='refresh'){if(!syncing){status('확인 중');sync()}return}
  if(a==='new'||a==='edit')return booking(el.dataset.id);
  if(a==='roster')return editRoster();
  if(a==='close')return modal.close();
@@ -256,8 +257,10 @@ document.addEventListener('click',async e=>{
 });
 document.addEventListener('input',e=>{
  const t=e.target;
+ if(t.name==='food'){const chosen=t.value.split(/[,，\n]/).map(s=>s.trim());modal.querySelectorAll('.quickFood .chip').forEach(btn=>btn.setAttribute('aria-pressed',chosen.includes(btn.textContent)))}
  if(t.id==='query'){query=t.value;setList()}
  if(t.name==='names')updateNames();
+ if(t.name==='phone'&&/^01[016789][0-9-]*$/.test(t.value)&&t.selectionStart===t.value.length){const n=t.value.replace(/-/g,'');if(n.length===11)t.value=n.slice(0,3)+'-'+n.slice(3,7)+'-'+n.slice(7)}
  if(t.name==='cost'||t.name==='people'){
   const price=$('[name=cost]'),n=price.value.replace(/\D/g,'').slice(0,9);
   if(t===price)price.value=n?num(Number(n)):'';
@@ -276,7 +279,7 @@ async function submit(fn){
  const sendBtn=modal.querySelector('[type=submit]'),label=sendBtn?.textContent;
  if(sendBtn)sendBtn.textContent='저장 중…';
  modal.querySelectorAll('button,input,textarea,select').forEach(b=>b.disabled=true);
- try{const msg=await fn();modal.close();render();toast(preview?'미리보기 화면에 반영했어요':msg)}
+ try{const msg=await fn();modal.close();render();status('저장 완료');toast(preview?'미리보기 화면에 반영했어요':msg)}
  catch(e){error(e.message)}
  finally{if(sendBtn)sendBtn.textContent=label;busy=false;modal.querySelectorAll('button,input,textarea,select').forEach(b=>b.disabled=false)}
 }
@@ -331,13 +334,20 @@ async function sync(){
  finally{syncing=false}
 }
 function loadRecords(data){
- db={version:1,items:[],shifts:{}};versions={};
- for(const row of data.rows)applyRecord(row.id,JSON.parse(row.payload),row.v);
- revision=data.rev
+ const fresh={version:1,items:[],shifts:{}}, vv={};
+ for(const row of data.rows){
+  const value=JSON.parse(row.payload);
+  if(validDate(row.id))fresh.shifts[row.id]=value;
+  else if(value.id===row.id)fresh.items.push(value);
+  else throw Error('기록 번호를 확인해 주세요.');
+  vv[row.id]=row.v
+ }
+ if(!check(fresh))throw Error('시트에서 수정한 날짜나 시간 형식을 확인해 주세요.');
+ db=fresh;versions=vv;revision=data.rev
 }
 function gate(msg=''){
  $('nav').hidden=true;$('#storage').style.display='none';$('.status').style.display='none';
- $('main').style.marginLeft='0';app.innerHTML=`<section class="panel stack" style="max-width:440px;margin:10vh auto"><div class="icon c0">${ico('calendar',26)}</div><h1>아바이순대 매장 연결</h1><p class="hint">예약과 출근 명단을 보려면 매장 전용 링크를 열거나 아래에 붙여 넣어 주세요.</p><input type="password" id="secret" aria-label="매장 링크" placeholder="매장 전용 링크" autocomplete="off"><p class="danger" role="alert">${esc(msg)}</p>${act('connect','연결하기','btn primary')}</section>`;
+ $('main').style.marginLeft='0';app.innerHTML=`<section class="panel stack" style="max-width:440px;margin:10vh auto"><div class="icon c0">${ico('calendar',26)}</div><h1>아바이순대 매장 연결</h1><p class="hint">예약과 출근 명단을 보려면 매장 전용 링크를 열거나 아래에 붙여 넣어 주세요.</p><input type="password" id="secret" aria-label="매장 링크" placeholder="매장 전용 링크" autocomplete="off"><p class="danger" role="alert">${esc(msg)}</p>${act('connect','연결하기','btn primary')}${access&&msg.includes('연결')?act('retry','다시 시도','btn'):''}</section>`;
  $('#secret').onkeydown=e=>{if(e.key==='Enter')connect(e.target.value.trim().split('#k=').pop())}
 }
 async function connect(token){
@@ -349,7 +359,7 @@ async function connect(token){
   const data=await api();loadRecords(data);connected=true;
   try{localStorage.setItem(key,token)}catch{}
   if(location.hash||location.search)history.replaceState(null,'',location.pathname);
-  $('nav').hidden=false;$('#storage').style.display='';$('.status').style.display='';$('main').style.marginLeft='';status('동기화 완료');render()
+  $('nav').hidden=false;$('#storage').style.display='';$('.status').style.display='';$('main').style.marginLeft='';render();status('동기화 완료')
  }catch(e){gate(e.message)}
  finally{busy=false}
 }
