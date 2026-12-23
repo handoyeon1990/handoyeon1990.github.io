@@ -240,7 +240,7 @@ document.addEventListener('click',async e=>{
  }
  if(a==='delete'){
   const b=db.items.find(x=>x.id===editing);
-  if(!confirm((b?fullDate(b.date)+' '+b.time+' '+b.type+' 예약':fullDate(editing)+' 출근 명단 전체')+'을 삭제할까요?'))return;
+  if(!confirm((b?fullDate(b.date)+' '+b.time+' '+b.type+' 예약을':fullDate(editing)+' 출근 명단 전체를')+' 삭제할까요?'))return;
   await submit(async()=>{await write(editing,null);return '삭제했어요'})
  }
  if(a==='copy'){
